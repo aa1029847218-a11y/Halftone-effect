@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>图像特效批处理</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <aside class="control-panel" aria-label="参数面板">
+      <div class="brand-block">
+        <p class="kicker">PSD EFFECT</p>
+        <h1>图像处理</h1>
+      </div>
+
+      <label class="drop-zone" for="fileInput">
+        <input id="fileInput" type="file" accept="image/*" multiple>
+        <span class="drop-title">导入图片</span>
+        <span class="drop-meta">PNG / JPG / WEBP，支持多选</span>
+      </label>
+
+      <section class="panel-section">
+        <div class="section-title">
+          <span>画布</span>
+          <output id="canvasSize">1026 x 743</output>
+        </div>
+        <div class="segmented" role="radiogroup" aria-label="图片填充模式">
+          <label><input type="radio" name="fitMode" value="cover" checked><span>裁切填满</span></label>
+          <label><input type="radio" name="fitMode" value="contain"><span>完整适配</span></label>
+        </div>
+      </section>
+
+      <section class="panel-section">
+        <div class="section-title">
+          <span>对比度</span>
+          <output id="contrastValue">-50</output>
+        </div>
+        <input id="contrast" type="range" min="-100" max="100" step="1" value="-50">
+      </section>
+
+      <section class="panel-section">
+        <div class="section-title">
+          <span>饱和度</span>
+          <output id="saturationValue">-100</output>
+        </div>
+        <input id="saturation" type="range" min="-100" max="100" step="1" value="-100">
+      </section>
+
+      <section class="panel-section">
+        <div class="section-title">
+          <span>添加杂色</span>
+          <output id="noiseValue">30%</output>
+        </div>
+        <input id="noise" type="range" min="0" max="100" step="1" value="30">
+      </section>
+
+      <section class="panel-section">
+        <div class="section-title">
+          <span>半调颗粒</span>
+          <output id="dotValue">4px</output>
+        </div>
+        <input id="dotSize" type="range" min="1" max="12" step="1" value="4">
+      </section>
+
+      <section class="panel-section">
+        <div class="section-title">
+          <span>密度</span>
+          <output id="spacingValue">8px</output>
+        </div>
+        <input id="spacing" type="range" min="4" max="24" step="1" value="8">
+      </section>
+
+      <section class="panel-section">
+        <div class="section-title">
+          <span>反相</span>
+          <label class="switch">
+            <input id="invert" type="checkbox">
+            <span></span>
+          </label>
+        </div>
+      </section>
+
+      <div class="actions">
+        <button id="exportCurrent" class="primary" type="button" disabled>导出当前</button>
+        <button id="exportAll" type="button" disabled>批量导出</button>
+        <button id="exportSvgCurrent" class="primary" type="button" disabled>导出 SVG</button>
+        <button id="exportSvgAll" type="button" disabled>批量 SVG</button>
+      </div>
+    </aside>
+
+    <section class="workspace">
+      <header class="topbar">
+        <div>
+          <p id="activeName" class="active-name">等待导入</p>
+          <p id="statusLine" class="status-line">输出尺寸固定为 1026 x 743px</p>
+        </div>
+        <div class="count-pill"><span id="imageCount">0</span> 张</div>
+      </header>
+
+      <div class="preview-stage">
+        <canvas id="previewCanvas" width="1026" height="743" aria-label="处理后预览"></canvas>
+        <div id="emptyState" class="empty-state">
+          <span>选择或拖入图片开始</span>
+        </div>
+      </div>
+
+      <div id="thumbStrip" class="thumb-strip" aria-label="图片队列"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
